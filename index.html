@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajendra Editor | Editing Assets, Projects & Software</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b0b0f;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header {
+            background: rgba(15, 15, 22, 0.95);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff3e55;
+            letter-spacing: 1px;
+        }
+
+        .insta-btn {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 5% 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            color: #a0a0b0;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Search & Filter */
+        .controls {
+            max-width: 1150px;
+            margin: 2rem auto;
+            padding: 0 5%;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        #searchBar {
+            width: 100%;
+            max-width: 520px;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: #16161f;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        #searchBar:focus {
+            border-color: #ff3e55;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: #1c1c28;
+            color: #ccc;
+            border: 1px solid #333;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #ff3e55;
+            color: white;
+            border-color: #ff3e55;
+        }
+
+        /* Back Button Header inside Folder */
+        .folder-header {
+            max-width: 1150px;
+            margin: 1rem auto 0;
+            padding: 0 5%;
+            display: none;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .back-btn {
+            background: #252535;
+            color: white;
+            border: 1px solid #444;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #ff3e55;
+            border-color: #ff3e55;
+        }
+
+        #folderTitle {
+            font-size: 1.4rem;
+            color: #fff;
+        }
+
+        /* Assets Grid */
+        .grid {
+            max-width: 1150px;
+            margin: 2rem auto 4rem;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: #14141d;
+            border: 1px solid #252535;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #ff3e55;
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background: #222;
+        }
+
+        .folder-icon-box {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background: #1a1a27;
+            border-bottom: 1px solid #252535;
+        }
+
+        .card-body {
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 62, 85, 0.15);
+            color: #ff3e55;
+            font-size: 0.72rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.6rem;
+            width: fit-content;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .badge.pr {
+            background: rgba(153, 153, 255, 0.15);
+            color: #9999ff;
+        }
+
+        .badge.software {
+            background: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+        }
+
+        .badge.folder-badge {
+            background: rgba(255, 193, 7, 0.15);
+            color: #ffc107;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 1.2rem;
+            flex-grow: 1;
+        }
+
+        .download-btn {
+            display: block;
+            text-align: center;
+            background: #ff3e55;
+            color: white;
+            text-decoration: none;
+            padding: 0.7rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.95rem;
+        }
+
+        .download-btn:hover {
+            background: #e02d44;
+        }
+
+        .download-btn.pr-btn {
+            background: #6f42c1;
+        }
+
+        .download-btn.pr-btn:hover {
+            background: #5a32a3;
+        }
+
+        .download-btn.sw-btn {
+            background: #1f8a4c;
+        }
+
+        .download-btn.sw-btn:hover {
+            background: #166e3b;
+        }
+
+        .download-btn.folder-btn {
+            background: #e67e22;
+        }
+
+        .download-btn.folder-btn:hover {
+            background: #d35400;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #222;
+            color: #777;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">RAJENDRA EDITOR</div>
+        <a href="https://www.instagram.com/rajendra__edits/?hl=en" target="_blank" class="insta-btn">Follow on Instagram</a>
+    </header>
+
+    <section class="hero">
+        <h1>Free Editing Assets, Projects & Software</h1>
+        <p>Download After Effects & Premiere Pro project files, overlays, PNGs, LUTs, and software links used in my Reels.</p>
+    </section>
+
+    <section class="controls">
+        <input type="text" id="searchBar" placeholder="Search folders, Premiere Pro, AE projects, overlays..." onkeyup="filterAssets()">
+        <div class="filters">
+            <button class="filter-btn active" onclick="setCategory('all', this)">All</button>
+            <button class="filter-btn" onclick="setCategory('premiere', this)">Premiere Pro Projects</button>
+            <button class="filter-btn" onclick="setCategory('projects', this)">AE Projects</button>
+            <button class="filter-btn" onclick="setCategory('videos', this)">4K Overlays</button>
+            <button class="filter-btn" onclick="setCategory('images', this)">PNG Bundles</button>
+            <button class="filter-btn" onclick="setCategory('software', this)">Software Links</button>
+            <button class="filter-btn" onclick="setCategory('links', this)">Useful Links</button>
+        </div>
+    </section>
+
+    <!-- Back button when inside a folder -->
+    <div class="folder-header" id="folderHeader">
+        <button class="back-btn" onclick="closeFolder()">← Back to All</button>
+        <h2 id="folderTitle">Folder Name</h2>
+    </div>
+
+    <!-- MAIN GRID (Folders + Direct Items) -->
+    <main class="grid" id="assetGrid">
+        <!-- FOLDER 1: Premiere Pro Projects -->
+        <div class="card main-item" data-category="premiere">
+            <div class="folder-icon-box">📁</div>
+            <div class="card-body">
+                <span class="badge folder-badge">Folder • 2+ Projects</span>
+                <h3>Premiere Pro Projects</h3>
+                <p>Open folder to download all .prproj timelines, speed ramps & lyrical templates.</p>
+                <button class="download-btn pr-btn" onclick="openFolder('pr-folder', 'Premiere Pro Projects')">Open Folder</button>
+            </div>
+        </div>
+
+        <!-- FOLDER 2: After Effects Projects -->
+        <div class="card main-item" data-category="projects">
+            <div class="folder-icon-box">📁</div>
+            <div class="card-body">
+                <span class="badge folder-badge">Folder • 2+ Projects</span>
+                <h3>After Effects Projects</h3>
+                <p>Open folder to download all .aep files, logo reveals & motion graphics projects.</p>
+                <button class="download-btn" onclick="openFolder('ae-folder', 'After Effects Projects')">Open Folder</button>
+            </div>
+        </div>
+
+        <!-- FOLDER 3: 4K Overlays Pack -->
+        <div class="card main-item" data-category="videos">
+            <div class="folder-icon-box">📁</div>
+            <div class="card-body">
+                <span class="badge folder-badge">Folder • Overlays</span>
+                <h3>4K Overlays Pack</h3>
+                <p>Open folder to download Film Grain, Light Leaks, Burns & 4K transition overlays.</p>
+                <button class="download-btn folder-btn" onclick="openFolder('overlays-folder', '4K Overlays Pack')">Open Folder</button>
+            </div>
+        </div>
+
+        <!-- FOLDER 4: PNG Bundles -->
+        <div class="card main-item" data-category="images">
+            <div class="folder-icon-box">📁</div>
+            <div class="card-body">
+                <span class="badge folder-badge">Folder • PNGs</span>
+                <h3>PNG Bundles</h3>
+                <p>Open folder to download Social Media icons, Paper textures & cutout PNGs.</p>
+                <button class="download-btn folder-btn" onclick="openFolder('png-folder', 'PNG Bundles')">Open Folder</button>
+            </div>
+        </div>
+
+        <!-- Software Link: Premiere Pro -->
+        <div class="card main-item" data-category="software">
+            <img src="https://via.placeholder.com/400x220/12221b/2ecc71?text=Adobe+Premiere+Pro" alt="Adobe Premiere Pro">
+            <div class="card-body">
+                <span class="badge software">Software</span>
+                <h3>Adobe Premiere Pro</h3>
+                <p>Premiere Pro 2022/2023 version download link.</p>
+                <a href="https://getintopc.com/softwares/graphic-design/adobe-premiere-pro-2023-free-download-1484032/" target="_blank" class="download-btn sw-btn">Download Link</a>
+            </div>
+        </div>
+
+        <!-- Software Link: After Effects -->
+        <div class="card main-item" data-category="software">
+            <img src="https://via.placeholder.com/400x220/101d28/2ecc71?text=Adobe+After+Effects" alt="Adobe After Effects">
+            <div class="card-body">
+                <span class="badge software">Software</span>
+                <h3>Adobe After Effects</h3>
+                <p>After Effects download page for motion graphics, logo animations, and VFX.</p>
+                <a href="https://filecr.com/windows/adobe-after-effects-0038/?id=912263860000" target="_blank" class="download-btn sw-btn">Download Link</a>
+            </div>
+        </div>
+
+        <!-- Software Link: Photoshop & Illustrator -->
+        <div class="card main-item" data-category="software">
+            <img src="https://via.placeholder.com/400x220/14242b/2ecc71?text=Photoshop+%26+Illustrator" alt="Photoshop and Illustrator">
+            <div class="card-body">
+                <span class="badge software">Software</span>
+                <h3>Adobe Photoshop & Illustrator</h3>
+                <p>Essential tools for thumbnail design, vector logos, and poster editing.</p>
+                <a href="https://filecr.com/windows/adobe-photoshop-download-0083/?id=801064767000" target="_blank" class="download-btn sw-btn">Download Link</a>
+            </div>
+        </div>
+
+        <!-- Software Link: CapCut -->
+        <div class="card main-item" data-category="software">
+            <img src="https://via.placeholder.com/400x220/1c1c1c/2ecc71?text=CapCut+Desktop" alt="CapCut">
+            <div class="card-body">
+                <span class="badge software">Software</span>
+                <h3>CapCut Video Editor</h3>
+                <p>Download CapCut for quick reels, auto-captions, and effects.</p>
+                <a href="https://filecr.com/windows/capcut/" target="_blank" class="download-btn sw-btn">Download Link</a>
+            </div>
+        </div>
+
+        <!-- Useful Links -->
+        <div class="card main-item" data-category="links">
+            <img src="https://via.placeholder.com/400x220/1e2a1f/ffffff?text=LUTs+%26+Tools" alt="Links">
+            <div class="card-body">
+                <span class="badge">Links</span>
+                <h3>Free Cinematic LUTs & Fonts</h3>
+                <p>Direct links to the best free color grading LUTs and fonts I use.</p>
+                <a href="https://drive.google.com/drive/folders/12oRXcwg5Eawx5zcRxYVl7ExZnVmu2K6J?usp=drive_link" target="_blank" class="download-btn">Open Link</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- INSIDE FOLDER 1: Premiere Pro Projects -->
+    <div class="grid folder-content" id="pr-folder" style="display: none;">
+        <div class="card">
+            <img src="https://via.placeholder.com/400x220/1d1230/9999ff?text=Speed+Ramp+PRPROJ" alt="Premiere Pro Reel Edit">
+            <div class="card-body">
+                <span class="badge pr">Premiere Pro (.prproj)</span>
+                <h3>Viral Reel Speed Ramp Project</h3>
+                <p>Complete Premiere Pro timeline with speed ramps, transitions, and sound effects.</p>
+                <a href="YOUR_GOOGLE_DRIVE_LINK_HERE" target="_blank" class="download-btn pr-btn">Download Project</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/400x220/25163a/b39ddb?text=Lyrical+Edit+PRPROJ" alt="Lyrical Edit Premiere Pro">
+            <div class="card-body">
+                <span class="badge pr">Premiere Pro (.prproj)</span>
+                <h3>Lyrical & Color Grade Template</h3>
+                <p>Premiere Pro project file with Lumetri color grading presets and smooth captions.</p>
+                <a href="YOUR_GOOGLE_DRIVE_LINK_HERE" target="_blank" class="download-btn pr-btn">Download Project</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- INSIDE FOLDER 2: After Effects Projects -->
+    <div class="grid folder-content" id="ae-folder" style="display: none;">
+        <div class="card">
+            <img src="https://via.placeholder.com/400x220/1f1f2e/ffffff?text=Logo+Reveal+AEP" alt="Logo Reveal">
+            <div class="card-body">
+                <span class="badge">After Effects (.aep)</span>
+                <h3>Logo Reveal AE Project</h3>
+                <p>After Effects source file (.aep) used in my latest logo animation reel.</p>
+                <a href="YOUR_GOOGLE_DRIVE_LINK_HERE" target="_blank" class="download-btn">Download Project</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/400x220/2b1b29/ffffff?text=Text+Animation+AEP" alt="Text Animation">
+            <div class="card-body">
+                <span class="badge">After Effects (.aep)</span>
+                <h3>3D Text & Glow Preset</h3>
+                <p>Smooth text animation and neon glow project file for Instagram Reels.</p>
+                <a href="YOUR_GOOGLE_DRIVE_LINK_HERE" target="_blank" class="download-btn">Download Project</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- INSIDE FOLDER 3: 4K Overlays Pack -->
+    <div class="grid folder-content" id="overlays-folder" style="display: none;">
+        <div class="card">
+            <img src="https://via.placeholder.com/400x220/2b1b29/ffffff?text=Film+Grain+4K" alt="Film Grain">
+            <div class="card-body">
+                <span class="badge">4K Video</span>
+                <h3>Film Grain & Light Leaks Pack</h3>
+                <p>10+ high quality overlays to give your reels a cinematic look.</p>
+                <a href="YOUR_GOOGLE_DRIVE_LINK_HERE" target="_blank" class="download-btn">Download Pack</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/400x220/1f1b2b/ffffff?text=Film+Burns+4K" alt="Film Burns">
+            <div class="card-body">
+                <span class="badge">4K Video</span>
+                <h3>Film Burn Transitions</h3>
+                <p>Drag-and-drop screen mode film burn overlays for seamless transitions.</p>
+                <a href="YOUR_GOOGLE_DRIVE_LINK_HERE" target="_blank" class="download-btn">Download Pack</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- INSIDE FOLDER 4: PNG Bundles -->
+    <div class="grid folder-content" id="png-folder" style="display: none;">
+        <div class="card">
+            <img src="https://via.placeholder.com/400x220/16262e/ffffff?text=Social+Icons+PNG" alt="Social Icons">
+            <div class="card-body">
+                <span class="badge">PNG Pack</span>
+                <h3>Social Media Icon PNGs</h3>
+                <p>High-resolution transparent icons for Instagram, YouTube, and thumbnails.</p>
+                <a href="YOUR_GOOGLE_DRIVE_LINK_HERE" target="_blank" class="download-btn">Download PNGs</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/400x220/1c242b/ffffff?text=Paper+Tear+PNG" alt="Paper PNGs">
+            <div class="card-body">
+                <span class="badge">PNG Pack</span>
+                <h3>Paper Tear & Texture PNGs</h3>
+                <p>Torn paper cutouts and grunge textures for creative edits.</p>
+                <a href="YOUR_GOOGLE_DRIVE_LINK_HERE" target="_blank" class="download-btn">Download PNGs</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Rajendra Editor | Built for creators</p>
+    </footer>
+
+    <script>
+        let currentCategory = 'all';
+
+        function setCategory(category, btn) {
+            closeFolder(); // Exit any open folder when clicking filter
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterAssets();
+        }
+
+        function filterAssets() {
+            const searchText = document.getElementById('searchBar').value.toLowerCase();
+            const cards = document.querySelectorAll('.main-item');
+
+            cards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                const desc = card.querySelector('p').innerText.toLowerCase();
+
+                const matchesCategory = (currentCategory === 'all' || category === currentCategory);
+                const matchesSearch = (title.includes(searchText) || desc.includes(searchText));
+
+                if (matchesCategory && matchesSearch) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Folder Open Function
+        function openFolder(folderId, title) {
+            document.getElementById('assetGrid').style.display = 'none';
+            document.querySelectorAll('.folder-content').forEach(f => f.style.display = 'none');
+
+            document.getElementById('folderHeader').style.display = 'flex';
+            document.getElementById('folderTitle').innerText = "📁 " + title;
+            document.getElementById(folderId).style.display = 'grid';
+            window.scrollTo({ top: 250, behavior: 'smooth' });
+        }
+
+        // Folder Close Function
+        function closeFolder() {
+            document.getElementById('folderHeader').style.display = 'none';
+            document.querySelectorAll('.folder-content').forEach(f => f.style.display = 'none');
+            document.getElementById('assetGrid').style.display = 'grid';
+        }
+    </script>
+</body>
+</html>
