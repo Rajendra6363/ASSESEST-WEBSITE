@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajendra Editor | Editing Assets & Projects</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b0b0f;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header {
+            background: rgba(15, 15, 22, 0.9);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff3e55;
+            letter-spacing: 1px;
+        }
+
+        .insta-btn {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 5% 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            color: #a0a0b0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Search & Filter */
+        .controls {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 5%;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        #searchBar {
+            width: 100%;
+            max-width: 500px;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: #16161f;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        #searchBar:focus {
+            border-color: #ff3e55;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: #1c1c28;
+            color: #ccc;
+            border: 1px solid #333;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #ff3e55;
+            color: white;
+            border-color: #ff3e55;
+        }
+
+        /* Assets Grid */
+        .grid {
+            max-width: 1100px;
+            margin: 2rem auto 4rem;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: #14141d;
+            border: 1px solid #252535;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #ff3e55;
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background: #222;
+        }
+
+        .card-body {
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 62, 85, 0.15);
+            color: #ff3e55;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.6rem;
+            width: fit-content;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 1.2rem;
+            flex-grow: 1;
+        }
+
+        .download-btn {
+            display: block;
+            text-align: center;
+            background: #ff3e55;
+            color: white;
+            text-decoration: none;
+            padding: 0.7rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #e02d44;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #222;
+            color: #777;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">RAJENDRA EDITOR</div>
+        <a href="https://instagram.com/rajendra___editor" target="_blank" class="insta-btn">Follow on Instagram</a>
+    </header>
+
+    <section class="hero">
+        <h1>Free Editing Assets & Projects</h1>
+        <p>Download all project files, overlays, PNGs, LUTs, and video assets featured in my Instagram Reels.</p>
+    </section>
+
+    <section class="controls">
+        <input type="text" id="searchBar" placeholder="Search for overlays, project files, LUTs..." onkeyup="filterAssets()">
+        <div class="filters">
+            <button class="filter-btn active" onclick="setCategory('all', this)">All</button>
+            <button class="filter-btn" onclick="setCategory('projects', this)">Project Files</button>
+            <button class="filter-btn" onclick="setCategory('videos', this)">Videos & Overlays</button>
+            <button class="filter-btn" onclick="setCategory('images', this)">Images & PNGs</button>
+            <button class="filter-btn" onclick="setCategory('links', this)">Useful Links</button>
+        </div>
+    </section>
+
+    <main class="grid" id="assetGrid">
+        <!-- Sample Item 1: Project File -->
+        <div class="card" data-category="projects">
+            <img src="https://via.placeholder.com/400x220/1f1f2e/ffffff?text=AE+Project+File" alt="Logo Reveal">
+            <div class="card-body">
+                <span class="badge">Project File</span>
+                <h3>Logo Reveal AE Project</h3>
+                <p>After Effects source file (.aep) used in my latest logo animation reel.</p>
+                <a href="YOUR_GOOGLE_DRIVE_LINK_HERE" target="_blank" class="download-btn">Download Now</a>
+            </div>
+        </div>
+
+        <!-- Sample Item 2: Video Overlay -->
+        <div class="card" data-category="videos">
+            <img src="https://via.placeholder.com/400x220/2b1b29/ffffff?text=4K+Overlay+Pack" alt="Video Overlay">
+            <div class="card-body">
+                <span class="badge">Videos</span>
+                <h3>Film Grain & Light Leaks Pack</h3>
+                <p>10+ high quality overlays to give your reels a cinematic look.</p>
+                <a href="YOUR_GOOGLE_DRIVE_LINK_HERE" target="_blank" class="download-btn">Download Now</a>
+            </div>
+        </div>
+
+        <!-- Sample Item 3: Images & PNGs -->
+        <div class="card" data-category="images">
+            <img src="https://via.placeholder.com/400x220/16262e/ffffff?text=PNG+Bundle" alt="PNG Assets">
+            <div class="card-body">
+                <span class="badge">Images</span>
+                <h3>Social Media Icon & Paper PNGs</h3>
+                <p>Transparent PNG cutouts for thumbnails and motion graphics.</p>
+                <a href="YOUR_GOOGLE_DRIVE_LINK_HERE" target="_blank" class="download-btn">Download Now</a>
+            </div>
+        </div>
+
+        <!-- Sample Item 4: Useful Links -->
+        <div class="card" data-category="links">
+            <img src="https://via.placeholder.com/400x220/1e2a1f/ffffff?text=LUTs+%26+Tools" alt="Links">
+            <div class="card-body">
+                <span class="badge">Links</span>
+                <h3>Free Cinematic LUTs & Fonts</h3>
+                <p>Direct links to the best free color grading LUTs and fonts I use.</p>
+                <a href="YOUR_LINK_HERE" target="_blank" class="download-btn">Open Link</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Rajendra Editor | Built for creators</p>
+    </footer>
+
+    <script>
+        let currentCategory = 'all';
+
+        function setCategory(category, btn) {
+            currentCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterAssets();
+        }
+
+        function filterAssets() {
+            const searchText = document.getElementById('searchBar').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+
+            cards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                const desc = card.querySelector('p').innerText.toLowerCase();
+
+                const matchesCategory = (currentCategory === 'all' || category === currentCategory);
+                const matchesSearch = (title.includes(searchText) || desc.includes(searchText));
+
+                if (matchesCategory && matchesSearch) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
